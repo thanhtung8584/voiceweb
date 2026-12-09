@@ -5,3 +5,7 @@
 - TV12, Bông Cúc, Ngọc Huyền: chưa tích hợp do thiếu thông tin dữ liệu và các liên kết config trùng nhau. Không giả định là ba model khác nhau.
 - Không đóng gói trọng số; tải từ nguồn qua engine cũ. Không có API tính phí.
 - Kiểm tra chia đoạn và ghép WAV đã chạy. npm install lỗi DNS EAI_AGAIN; chưa build, chưa kiểm thử âm thanh. Bản vá bundle sid dựa trên mã nguồn upstream https://github.com/Mintplex-Labs/piper-tts-web/blob/main/src/inference.ts ; build sẽ dừng nếu không tìm được mẫu tensor. Không thay thế bản đang chạy trước khi Actions thành công và nghe thử.
+
+
+## v2.1.2
+Tạm tắt bản vá speaker ID; chỉ hỗ trợ giọng mặc định của VAIS1000 và VIVOS (phi thương mại). Không xác nhận build hoặc âm thanh thực tế.

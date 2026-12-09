@@ -15,3 +15,7 @@ node tests/check.cjs kiểm tra bảo toàn văn bản dài và ghép WAV giả 
 
 ### v2.0.1 — thử nghiệm sửa lỗi CDN ONNX
 Build sao chép runtime từ dependency đã cài và đổi URL CDN trong bundle thành URL cùng origin. Build dừng nếu không tìm thấy tài nguyên hoặc URL cần sửa. Chưa kiểm chứng với npm thực tế; mô hình giọng vẫn tải ngoài. Không xóa repository khi cập nhật.
+
+
+## v2.1.2
+Tạm tắt bản vá speaker ID; chỉ hỗ trợ giọng mặc định của VAIS1000 và VIVOS (phi thương mại). Không xác nhận build hoặc âm thanh thực tế.

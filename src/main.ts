@@ -2,7 +2,7 @@ import './index.css';import {splitText} from './audio.mjs';
 const el=<T extends HTMLElement>(id:string)=>document.getElementById(id) as T;
 const text=el<HTMLTextAreaElement>('text'),voice=el<HTMLSelectElement>('voice'),speed=el<HTMLInputElement>('speed'),go=el<HTMLButtonElement>('go'),stop=el<HTMLButtonElement>('stop'),status=el('status'),progress=el<HTMLProgressElement>('progress'),audio=el<HTMLAudioElement>('audio'),download=el<HTMLAnchorElement>('download');let worker:Worker|null=null,url='';
 const nc=el<HTMLInputElement>('noncommercial');
-nc.onchange=()=>{voice.querySelectorAll('option[data-nc]').forEach(o=>o.remove());if(nc.checked){for(let i=0;i<65;i++){const o=new Option(`VIVOS – người đọc ${i+1} (thử nghiệm)`,`vi_VN-vivos-x_low:${i}`);o.dataset.nc='1';voice.add(o);}}};
+nc.onchange=()=>{voice.querySelectorAll('option[data-nc]').forEach(o=>o.remove());if(nc.checked){for(let i=0;i<1;i++){const o=new Option(`VIVOS – giọng mặc định`,`vi_VN-vivos-x_low`);o.dataset.nc='1';voice.add(o);}}};
 function reset(){nc.disabled=false;worker?.terminate();worker=null;go.disabled=false;stop.disabled=true;voice.disabled=false;speed.disabled=false;text.readOnly=false;}
 function clearAudio(){audio.pause();audio.removeAttribute('src');audio.load();download.hidden=true;download.removeAttribute('href');if(url)URL.revokeObjectURL(url);url='';}
 function count(){el('count').textContent=`${Array.from(text.value).length.toLocaleString('vi-VN')} ký tự`;};text.oninput=count;count();speed.oninput=()=>el('rate').textContent=Number(speed.value).toFixed(1)+'x';stop.onclick=()=>{reset();status.textContent='Đã dừng. Văn bản được giữ nguyên.';};
