@@ -1,8 +1,9 @@
 import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
 import {readdir,readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
 import {dirname,join} from 'node:path';
-const require=createRequire(import.meta.url);
-const piperRequire=createRequire(require.resolve('@mintplex-labs/piper-tts-web'));
+const piperEntry=fileURLToPath(import.meta.resolve('@mintplex-labs/piper-tts-web'));
+const piperRequire=createRequire(piperEntry);
 const ortDir=dirname(piperRequire.resolve('onnxruntime-web'));
 const files=(await readdir(ortDir)).filter(n=>/^ort.*\.(wasm|mjs|js)$/.test(n));
 if(!files.some(n=>n.endsWith('.wasm'))||!files.includes('ort-wasm-simd-threaded.mjs')) throw Error('ONNX runtime assets missing in '+ortDir+'; inspect installed runtime version');
