@@ -1,11 +1,11 @@
 {
   "name": "ltt-voice",
-  "version": "2.1.2",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && node scripts/local-runtime.mjs",
+    "dev": "node scripts/prepare-speakers.mjs && vite",
+    "build": "node scripts/prepare-speakers.mjs && vite build && node scripts/local-runtime.mjs",
     "preview": "vite preview",
     "lint": "tsc --noEmit"
   },

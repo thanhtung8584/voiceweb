@@ -9,3 +9,6 @@
 
 ## v2.1.2
 Tạm tắt bản vá speaker ID; chỉ hỗ trợ giọng mặc định của VAIS1000 và VIVOS (phi thương mại). Không xác nhận build hoặc âm thanh thực tế.
+
+## v2.2.0
+Khôi phục lựa chọn 65 ID VIVOS chỉ phi thương mại. Vá AST package trước Vite. Cấu hình nguồn: https://huggingface.co/rhasspy/piper-voices/raw/main/vi/vi_VN/vivos/x_low/vi_VN-vivos-x_low.onnx.json . Không có xác nhận chất lượng âm thanh hoặc build thực tế.

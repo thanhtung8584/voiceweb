@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';import {patchSpeaker} from '../scripts/speaker-patch.mjs';
+for(const source of ['Object.assign(feeds,{sid:new this.#ort.Tensor("int64",[speakerId])})','Object.assign(a,{sid:new b.Tensor("int64",[0])})','({"sid":new T("int64",[n]),input:new T("int64",[1])})']){const p=patchSpeaker(source);assert.equal(p.count,1);assert.ok(p.source.includes('[globalThis.__lttSpeakerId ?? 0]'));}
+assert.equal(patchSpeaker('({input:new T("int64",[0])})').count,0);
+const p=patchSpeaker('({sid:new T("int64",[0])})');const T=class{constructor(type,data){this.data=data}};for(const id of [0,1,22,64]){globalThis.__lttSpeakerId=id;assert.equal(Function('T','return '+p.source)(T).sid.data[0],id);}delete globalThis.__lttSpeakerId;console.log('PASS: speaker AST and distinct tensor IDs');
